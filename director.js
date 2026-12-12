@@ -259,6 +259,7 @@ function stop(){
 }
 function dispose(){stop();current?.remove();current=null}
 function animate(now){
+ if(current?.el?.id==='plate' && (q('#voice')?.paused||q('#stage')?.dataset.reel&&q('#stage')?.dataset.reel!==current.id)){stop();return}
  frame=0;if(!current||!on||document.hidden||hasLeft||dialog?.open)return;
  if(now-previous>=38||!previous){
     current.draw(previous?Math.min(.11,(now-previous)*.001):0);previous=now
@@ -288,6 +289,7 @@ function refresh(){
 }
 function toggle(){on=!on;try{localStorage.setItem(stateKey,on?'play':'stop')}catch{}refresh()}
 sw.addEventListener('click',toggle);
+q('#voice')?.addEventListener('play',schedule);document.addEventListener('atlas:cut',schedule);
 pref.addEventListener('change',()=>{if(pref.matches){on=false;refresh()}});
 document.addEventListener('keydown',e=>{
  if(e.code==='KeyD'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented&&!dialog?.open&&!e.target.closest('input,textarea,select,[contenteditable=true]')){
