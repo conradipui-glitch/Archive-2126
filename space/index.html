@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f19">
+<title>Подержите дверь · Архив 2126</title>
+<meta name="description" content="Пять голосов на пороге двух миров. Интерактивная космическая история с несколькими финалами.">
+<link rel="preload" href="assets/door.svg" as="image">
+<link rel="stylesheet" href="film.css">
+<script defer src="story.js"></script>
+<script defer src="media.js"></script>
+<script defer src="film.js"></script>
+</head>
+<body>
+<div id="set" aria-hidden="true"><div class="sky sky-a on"></div><div class="sky sky-b"></div><div class="sparks"></div><div class="shade"></div></div>
+<header>
+ <a href="../index.html" id="archive" aria-label="Вернуться в Архив 2126"><span data-i="left"></span><span>Архив 2126</span></a>
+ <div id="kicker" class="micro"></div>
+ <div class="tools">
+  <button id="sound" class="icon" title="Звук и субтитры" aria-label="Звук и субтитры" data-i="mix"></button>
+  <button id="chapters" class="icon" title="Путь и главы" aria-label="Путь и главы" data-i="menu"></button>
+ </div>
+</header>
+<main id="stage">
+ <section id="cover" aria-labelledby="tit">
+  <div class="eyebrow"><span class="star" data-i="sun"></span> Космическая радиопьеса</div>
+  <h1 id="tit">Подержите<br><em>дверь</em></h1>
+  <p class="lead">Два флота пытаются сдаться друг другу. Время остановилось. А кто-то с той стороны просит придержать дверь.</p>
+  <div id="begin"></div>
+  <div id="spec" class="micro"></div>
+  <p id="release"></p>
+ </section>
+ <section id="play" hidden>
+  <div id="location"><div id="slug" class="micro"></div><h2 id="sceneTitle"></h2></div>
+  <div id="panel">
+   <div id="lineUi">
+    <div id="speaker"></div>
+    <div id="words" tabindex="0" role="group" aria-label="Реплика"></div>
+   </div>
+   <div id="action" hidden></div>
+   <div id="transport">
+    <div id="timeline">
+     <span id="elapsed"></span><input type="range" min="0" max="100" step="0.05" id="scrub" aria-label="Положение в сцене"><span id="duration"></span>
+    </div>
+    <div id="controls">
+     <div class="pack">
+      <button id="prev" class="icon" title="Предыдущая реплика" aria-label="Предыдущая реплика" data-i="prev"></button>
+      <button id="toggle" class="icon" aria-label="Пауза"></button>
+      <button id="next" class="icon" title="Следующая реплика" aria-label="Следующая реплика" data-i="next"></button>
+     </div>
+     <button id="advance"></button>
+     <div class="pack smallpack"><button id="page" class="icon" title="Текст сцены" aria-label="Текст сцены" data-i="book"></button><button id="go" class="text-btn" title="Перейти к концу сцены"></button></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="end" hidden></section>
+</main>
+<div id="live" role="status" aria-live="polite"></div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <div class="sheethead"><h2 id="sheetTitle"></h2><button class="icon" id="close" aria-label="Закрыть" data-i="close"></button></div>
+ <div id="sheetBody"></div>
+</dialog>
+<noscript>Для интерактивной истории включите JavaScript.</noscript>
+</body>
+</html>
