@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#091916">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' data: file:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Чьё последнее слово? · Архив 2126</title>
+  <link rel="icon" type="image/svg+xml" href="./images/stamp.svg">
+  <link rel="stylesheet" href="./archive.css">
+<link rel="stylesheet" href="./director.css">
+</head>
+<body class="cover">
+  <a class="skip" href="#main">Перейти к рассказу</a>
+  <div id="shell">
+    <div id="cover-image" aria-hidden="true"><img src="./images/01.png" alt=""></div>
+    <div id="dust" aria-hidden="true"></div>
+    <header>
+      <button id="wordmark" class="brand" data-act="home" aria-label="Архив 2126. К обложке"><span class="seal"></span>Архив<span class="slash">/</span>2126</button>
+      <span class="rule"></span>
+      <a class="fiction-link" href="./future.html" aria-label="Рассказ о будущем с ИИ, 10 минут чтения"><i data-i="star"></i><span>Будущее с ИИ</span><span class="shortlink">Про ИИ</span></a>
+      <button id="motion" type="button" aria-label="Остановить движение иллюстраций" aria-pressed="true" hidden><svg aria-hidden="true" viewBox="0 0 28 26"><path d="m2 8 10-5 10 5-10 5zM2 12.5l10 5 2-1M2 17l10 5 2-1"/><path class="on" stroke-width="2.4" d="M19 15v7m5-7v7"/><path class="off" fill="currentColor" d="M19 14.5v8l6-4z"/></svg><span>Движение</span></button>
+      <button data-act="music" id="music" aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку"><i data-i="music"></i><span>Музыка</span><span class="signal" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button>
+      <button data-act="sources" class="sources" aria-label="Источники и метод" title="Источники и метод"><i data-i="book"></i><span>Источники</span></button>
+      <button data-act="menu" id="menu" aria-label="Все главы" title="Все главы"><i data-i="list"></i><span>Главы</span></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="intro" aria-labelledby="name">
+        <div class="opening">
+          <div class="kicker"><span class="diamond"></span> Интерактивная история <b></b> ≈ 20 минут</div>
+          <h1 id="name">Чьё последнее<br><em>слово?</em></h1>
+          <p>Почему распад империй не всегда означает конец их власти? Четыре предмета ведут нас от островов пряностей до договоров XXI века.</p>
+          <div class="entry-actions">
+            <button data-act="begin" class="primary">Начать чтение<i data-i="arrow"></i></button>
+            <button data-act="listen" class="start-listen"><i data-i="play"></i>Слушать рассказ</button>
+          </div>
+          <button data-act="resume" id="resume" hidden></button>
+        </div>
+        <div class="markers" aria-label="Исследовать предметы">
+          <button data-jump="5" class="mark key"><b></b><span>Ключ · Чагос</span></button>
+          <button data-jump="1" class="mark seed"><b></b><span>Мускатный орех · Банда</span></button>
+          <button data-jump="2" class="mark ledger"><b></b><span>Книга счетов · Бенгалия</span></button>
+          <button data-jump="7" class="mark bank"><b></b><span>Банкнота · Дакар</span></button>
+        </div>
+      </section>
+      <article id="read" hidden>
+        <section id="stage" aria-label="Иллюстрация к главе">
+          <img id="plate" alt="">
+          <div class="stage-line"><span id="label"></span><button data-act="cinema" title="На весь экран с текстом рассказа" aria-label="Развернуть иллюстрацию" id="expand"><i data-i="expand"></i></button></div>
+          <button id="activity" data-act="lab"><span class="kicker" id="labverb"></span><span id="labtitle"></span><i data-i="diag"></i></button>
+          <div class="live"><div id="moment"></div><button id="live-instrument" data-act="lab"></button></div><div id="subtitles" hidden></div>
+        </section>
+        <section class="page" id="page" tabindex="0" aria-label="Текст главы">
+          <div class="textcolumn">
+            <div class="kicker scene-kick" id="location"></div>
+            <h2 tabindex="-1" id="chapterTitle"></h2>
+            <div id="transcript"></div>
+            <div id="aside"></div>
+            <div class="endactions"><button data-act="lab" class="outline" id="belowLab"></button><button data-act="sources" class="forth"><i data-i="book"></i>Материалы главы</button></div>
+            <button data-act="forward" id="readNext" class="chapter-next"></button>
+          </div>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <div id="player" hidden>
+        <button data-act="play" id="play" class="play" aria-label="Включить рассказ" title="Включить рассказ"><i data-i="play"></i></button>
+        <button data-act="rew" aria-label="На десять секунд назад" title="На десять секунд назад"><i data-i="rew"></i></button>
+        <span class="time" id="elapsed">0:00</span>
+        <input type="range" min="0" max="1" step="0.05" value="0" id="seek" aria-label="Позиция в записи главы">
+        <span class="time" id="duration">–:–</span>
+        <button data-act="speed" id="speed" title="Скорость воспроизведения" aria-label="Скорость воспроизведения">1×</button>
+        <button data-act="auto" id="auto" title="Автоматически переходить между главами" aria-pressed="true" aria-label="Автопереход на следующую главу"><i data-i="auto"></i><span>Подряд</span></button>
+        <button data-act="cinema" id="screen" title="Иллюстрации с субтитрами" aria-label="Режим просмотра"><i data-i="screen"></i><span>Показ</span></button>
+      </div>
+      <div class="navline">
+        <button id="back" data-act="back" class="direction" aria-label="Предыдущая глава"><i data-i="left"></i></button>
+        <nav id="timeline" aria-label="Переход по главам"></nav>
+        <button id="forward" data-act="forward" class="direction" aria-label="Следующая глава"><i data-i="arrow"></i></button>
+      </div>
+    </footer>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogtitle">
+    <div class="dhead"><span class="kicker" id="eyebrow"></span><span class="rule"></span><button class="x" data-act="close" aria-label="Закрыть" title="Закрыть"><i data-i="x"></i></button></div>
+    <div class="scrollbody" id="scrollbody" tabindex="0"><h2 id="dialogtitle"></h2><div id="dialogbody"></div></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <audio id="voice" preload="metadata"></audio><audio id="bgA" loop preload="none"></audio><audio id="bgB" loop preload="none"></audio>
+  <noscript>Для показа архива нужен JavaScript. Можно открыть voice.json для чтения и папку audio для прослушивания.</noscript>
+  <script src="./notes.js"></script><script src="./book.js"></script><script src="./timing.js"></script><script src="./instruments.js"></script><script src="./archive.js"></script>
+<script src="./planes.js"></script><script src="./director.js"></script>
+</body>
+</html>

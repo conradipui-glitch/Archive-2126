@@ -1,0 +1,37 @@
+/* Режиссёрская редакция. Изображение и его alt остаются под кулисами. */
+.plane-ruler{display:block;position:fixed;top:0;left:0;visibility:hidden;width:0;height:0;pointer-events:none}
+#cover-image img,.project.playing #plate{animation:none}
+.depth-frame,.depth-world,.depth-frame canvas{
+ display:block;position:absolute;pointer-events:none;user-select:none;touch-action:auto;
+}
+.depth-frame{overflow:hidden;isolation:isolate;contain:strict}
+.depth-world{overflow:hidden;inset:auto}
+.depth-plane{will-change:transform;transform-origin:50% 50%}
+.depth-light{inset:0;width:100%;height:100%;mix-blend-mode:screen}
+#cover-image img{display:block}
+#stage .depth-frame{z-index:-2}
+.project #stage .depth-frame{z-index:-1}
+.scene .depth-frame{border-radius:.2rem}
+#motion{font:500 .95rem/1.2 "Segoe UI",Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48rem;color:#c0cdc6;min-height:44px;padding:0;min-width:2.3rem;white-space:nowrap;touch-action:manipulation}
+#motion[hidden]{display:none}
+#motion[aria-pressed=true]{color:var(--gold,#ffc07e)}
+#motion svg{width:1.55em;height:1.55em;display:block;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#motion .off,#motion[aria-pressed=false] .on{display:none}
+#motion[aria-pressed=false] .off{display:block}
+#motion:hover{color:#ffe7b9}
+.still #dust,.still .depth-frame{display:none!important}
+.still .signal b,.still .flow,.still .opening{animation:none!important}
+.still{scroll-behavior:auto!important}
+.about-voice{color:#c8dbd2;font-size:.95rem;line-height:1.5;margin:1.1rem 0 1.25rem}
+.about-voice b{font-weight:500;color:var(--gold)}
+.fiction-link .shortlink{display:none}
+@media(min-width:861px) and (max-width:1170px){#shell header{gap:1.4vw}#shell .brand{font-size:1.1rem;letter-spacing:.14em}}
+@media(max-width:1030px){#motion span{display:none}#motion{min-width:2rem}#motion svg{width:1.49em;height:1.49em}}
+@media(max-width:860px){#motion{min-width:2.35rem}header #motion svg{width:1.56rem;height:1.56rem}}
+@media(max-width:510px){#shell header{padding-inline:.72rem;gap:.25rem}#shell header button:not(.brand){min-width:2.18rem}#shell header .rule{background:none}}
+@media(max-width:420px){#shell header .seal{display:none}#shell header .brand{letter-spacing:.09em;font-size:.94rem;gap:.25em}.fiction-link{font-size:.84rem}}
+@media(max-width:368px){#shell header{gap:.1rem;padding-inline:.5rem}#shell header .brand{font-size:.87rem}#shell header .fiction-link span:not(.shortlink){display:none}.fiction-link .shortlink{display:inline}#shell header button:not(.brand){min-width:2rem}#top header{padding-inline:.75rem;gap:.28rem}.font button{padding-inline:.21rem}}
+@media print{.depth-frame,#motion{display:none!important}}
+
+#shell{grid-template-columns:minmax(0,1fr)}#shell header,#shell main,#shell footer,#read,#stage,.page,.textcolumn,#activity,#labtitle,#player,#timeline{min-width:0}
+@media(max-width:368px){#shell .navline{gap:.15rem}#shell #player{gap:.31rem}#shell #seek{min-width:2rem}#shell #activity{left:1.04rem;right:1.04rem}#shell #label{font-size:.64rem}#shell #labtitle{font-size:1.22rem}#shell #chapterTitle{overflow-wrap:anywhere}#shell .further{min-width:0}#shell .endactions{flex-wrap:wrap}}
