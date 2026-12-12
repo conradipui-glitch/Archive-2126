@@ -46,5 +46,5 @@ const VARIANTS=[
     const frac=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);$('#prog').style.transform='scaleX('+Math.min(1,Math.max(0,frac))+')'
   }
   window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});window.addEventListener('resize',update);window.addEventListener('load',update);update();
-  document.addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){const i=Math.max(0,Math.min(5,active+(e.key==='ArrowRight'?1:-1)));e.preventDefault();parts[i].scrollIntoView({behavior:rum||document.documentElement.classList.contains('still')?'instant':'smooth',block:'start'});parts[i].focus({preventScroll:true})}})
+  document.addEventListener('keydown',e=>{if($('#dialog')?.open||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){const i=Math.max(0,Math.min(5,active+(e.key==='ArrowRight'?1:-1)));e.preventDefault();parts[i].scrollIntoView({behavior:rum||document.documentElement.classList.contains('still')?'instant':'smooth',block:'start'});parts[i].focus({preventScroll:true})}})
 })();

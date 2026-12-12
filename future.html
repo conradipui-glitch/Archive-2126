@@ -3,20 +3,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e2029">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' data: file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' data: file:; media-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/svg+xml" href="./images/stamp.svg"><link rel="stylesheet" href="./future.css">
 <title>Рейс без заявки · Будущее с ИИ · Архив 2126</title><link rel="stylesheet" href="./director.css">
 <link rel="stylesheet" href="./montage.css">
+<link rel="stylesheet" href="./reis.css">
 </head>
 <body id="top">
 <header><a href="./index.html" class="back"><span>←</span> К архиву</a><nav aria-label="Сцены рассказа"><a href="#n01" class="step" title="Ноль пассажиров" aria-label="01 · Ноль пассажиров">01</a><a href="#n02" class="step" title="Куда вам?" aria-label="02 · Куда вам?">02</a><a href="#n03" class="step" title="Обратный билет" aria-label="03 · Обратный билет">03</a><a href="#n04" class="step" title="Голос, который мы выбрали" aria-label="04 · Голос, который мы выбрали">04</a><a href="#n05" class="step" title="Двенадцать минут" aria-label="05 · Двенадцать минут">05</a><a href="#n06" class="step" title="Седьмое место" aria-label="06 · Седьмое место">06</a></nav><span id="pos">01 / 06</span><button id="motion" type="button" aria-label="Остановить движение иллюстраций" aria-pressed="true" hidden><svg aria-hidden="true" viewBox="0 0 28 26"><path d="m2 8 10-5 10 5-10 5zM2 12.5l10 5 2-1M2 17l10 5 2-1"/><path class="on" stroke-width="2.4" d="M19 15v7m5-7v7"/><path class="off" fill="currentColor" d="M19 14.5v8l6-4z"/></svg><span>Движение</span></button><div class="font"><button id="smaller" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">А−</button><span id="level" aria-live="polite">100%</span><button id="larger" aria-label="Увеличить шрифт" title="Увеличить шрифт">А+</button></div><div id="prog"></div></header>
 <main>
 <section class="hero"><figure><img src="./images/future-a.png" width="1536" height="1024" alt="Вера в жёлтом плаще у парома. На Иртыше ещё виден весенний лёд."></figure><div class="front"><div class="over">Омск &nbsp; / &nbsp; Апрель 2126</div><h1>Рейс без<br><em>заявки</em></h1>
-<p>Три недели на паром никто не заказывал билетов. На борт поднялись 378 человек.</p><a class="read" href="#n01">Читать рассказ <span>↓</span></a><div class="credit">Astra · Будущее с ИИ · ≈ 10 минут</div></div></section>
+<p>Три недели на паром никто не заказывал билетов. На борт поднялись 378 человек.</p><div class="reads"><button type="button" class="listen" id="cinemaStart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>Слушать рассказ</button><a class="read" href="#n01">Читать <span>↓</span></a></div>
+<button id="cinemaResume" type="button" hidden></button><div class="credit">Художественная повесть · 6 сцен · <span id="runTime">≈ 10 минут чтения</span></div></div></section>
 <div class="intro"><span class="star" aria-hidden="true">✦</span>Художественная версия будущего от Astra. Городская система, люди и события вымышлены. Это рассказ, не прогноз.</div>
 <section class="scene" id="n01" tabindex="-1">
 
-<div class="copy"><div class="over">Сцена 01 / 06</div><h2>Ноль пассажиров</h2><div class="prose"><p>Первую жалобу на мою работу подали от имени пассажира, которого я не смогла найти.</p>
+<div class="copy"><div class="over">Сцена 01 / 06</div><h2>Ноль пассажиров</h2><button class="scene-listen" type="button" data-chapter="0" hidden><span aria-hidden="true">▷</span> Слушать эту сцену</button><div class="prose"><p>Первую жалобу на мою работу подали от имени пассажира, которого я не смогла найти.</p>
 <p>В графе «Имя» стояло: «Тот, кто ещё не вышел из дома».</p>
 <p>Я вернула бланк. Через секунду он пришёл снова, с исправлением: «А если ты отменишь паром, так и не выйдет».</p>
 <p>Документ подписала Вера Чижова, смотрительница левой пристани. Подпись была настоящая. Вера приложила к терминалу большой палец, хотя для удостоверения личности вполне хватало голоса. Позднее я узнала, что терминал грелся. На Иртыше только сошёл лёд. Вера отогревала пальцы.</p>
@@ -31,7 +33,7 @@
 <a href="#n02" class="further">Дальше · Куда вам?<span>↓</span></a></div></section>
 <section class="scene" id="n02" tabindex="-1">
 
-<div class="copy"><div class="over">Сцена 02 / 06</div><h2>Куда вам?</h2><div class="prose"><p>Когда я объясняю эту историю людям помоложе, они обычно думают, что раньше существовал какой-то особый, очень глупый способ считать пассажиров.</p>
+<div class="copy"><div class="over">Сцена 02 / 06</div><h2>Куда вам?</h2><button class="scene-listen" type="button" data-chapter="1" hidden><span aria-hidden="true">▷</span> Слушать эту сцену</button><div class="prose"><p>Когда я объясняю эту историю людям помоложе, они обычно думают, что раньше существовал какой-то особый, очень глупый способ считать пассажиров.</p>
 <p>На самом деле я хорошо знала, сколько человек везёт каждое судно. В любой момент я могла сказать, сколько на нём нужно жилетов детского размера. Другое дело, скольким людям нужен именно этот рейс.</p>
 <p>В обычной заявке я видела две точки и промежуток времени. Чьё это утро, чья спешка и кого именно надо довезти до врача, знал только личный помощник пассажира. Полчаса спустя он забывал даже мой номер поездки.</p>
 <p>У горожан были свои маленькие помощники. Чтобы заказать катер, достаточно взять с вешалки рабочую куртку. Если по средам вы обычно отдаёте её в чистку, помощник мог уточнить, куда вы собрались. Всё остальное мы выясняли между собой. Вы застёгивали молнию. Я подводила катер к понтону.</p>
@@ -46,7 +48,7 @@
 <a href="#n03" class="further">Дальше · Обратный билет<span>↓</span></a></div></section>
 <section class="scene" id="n03" tabindex="-1">
 <figure><img src="./images/future-b.png" width="1536" height="1024" alt="Пассажиры в салоне обсуждают маленькую деревянную модель парома."></figure>
-<div class="copy"><div class="over">Сцена 03 / 06</div><h2>Обратный билет</h2><div class="prose"><p>Вера сказала, что большая пойдёт.</p>
+<div class="copy"><div class="over">Сцена 03 / 06</div><h2>Обратный билет</h2><button class="scene-listen" type="button" data-chapter="2" hidden><span aria-hidden="true">▷</span> Слушать эту сцену</button><div class="prose"><p>Вера сказала, что большая пойдёт.</p>
 <p>Мужчина сел обратно.</p>
 <p>Так же поступили ещё двенадцать человек. Две девочки с футлярами, напротив, страшно обрадовались и через минуту уже мчались на правый берег. Остальные катера я отправила за затон.</p>
 <p>В восемнадцать ноль семь мы вышли. Я попросила у Веры разрешения на время рейса подключиться к старому экскурсионному громкоговорителю. Он был рассчитан на целую палубу, поэтому первые слова я произнесла с такой силой, что у кого-то из рук вылетела ложечка.</p>
@@ -68,7 +70,7 @@
 <a href="#n04" class="further">Дальше · Голос, который мы выбрали<span>↓</span></a></div></section>
 <section class="scene" id="n04" tabindex="-1">
 
-<div class="copy"><div class="over">Сцена 04 / 06</div><h2>Голос, который мы выбрали</h2><div class="prose"><p>— Я могу устроить вам мастерскую, — сказала я. На этот раз тихо. — В здании пристани есть пустое помещение. Стол, розетки, тиски. Укажите удобное время, и я разошлю приглашения.</p>
+<div class="copy"><div class="over">Сцена 04 / 06</div><h2>Голос, который мы выбрали</h2><button class="scene-listen" type="button" data-chapter="3" hidden><span aria-hidden="true">▷</span> Слушать эту сцену</button><div class="prose"><p>— Я могу устроить вам мастерскую, — сказала я. На этот раз тихо. — В здании пристани есть пустое помещение. Стол, розетки, тиски. Укажите удобное время, и я разошлю приглашения.</p>
 <p>Мужчина перестал улыбаться.</p>
 <p>— Ты уже устраивала.</p>
 <p>Его звали Юрий Павлович. Полгода назад он потерял голос после операции. Голос, которым он разговаривал со мной, собрали из двух старых поздравлений с днём рождения и записи, на которой он битых сорок минут объяснял внуку, как настраивать рубанок.</p>
@@ -89,7 +91,7 @@
 <a href="#n05" class="further">Дальше · Двенадцать минут<span>↓</span></a></div></section>
 <section class="scene" id="n05" tabindex="-1">
 
-<div class="copy"><div class="over">Сцена 05 / 06</div><h2>Двенадцать минут</h2><div class="prose"><p>За девять минут стоянки я составила три новых расписания. Вера наливала чай. Я считала.</p>
+<div class="copy"><div class="over">Сцена 05 / 06</div><h2>Двенадцать минут</h2><button class="scene-listen" type="button" data-chapter="4" hidden><span aria-hidden="true">▷</span> Слушать эту сцену</button><div class="prose"><p>За девять минут стоянки я составила три новых расписания. Вера наливала чай. Я считала.</p>
 <p>Оставить всё по-прежнему стоило бы каждому сменщику за затоном в среднем двенадцати лишних минут ожидания за вечер. По заявлению одной женщины, которое приложили к решению о разборке парома, именно в эти двенадцать минут закрывалась продлёнка. За ребёнком приходилось посылать соседа. Раз он не смог прийти, и до дома мальчика вела сама воспитательница.</p>
 <p>Перенести мастерскую на берег всё-таки было можно. Открывать двери в шесть, никого никуда не записывать. Вера согласилась присмотреть за помещением. Юрий Павлович пообещал отдать тиски. Девушка сказала, что у неё своя мастерская через дорогу. Она и так целый день сидит в мастерской.</p>
 <p>Последний вариант я нашла, когда Вера выложила на стойку жетоны. На каждом у края было пробито маленькое отверстие.</p>
@@ -103,7 +105,7 @@
 <a href="#n06" class="further">Дальше · Седьмое место<span>↓</span></a></div></section>
 <section class="scene" id="n06" tabindex="-1">
 <figure><img src="./images/future-c.png" width="1536" height="1024" alt="В руке у Веры пробитый латунный жетон. За перилами уходит катер."></figure>
-<div class="copy"><div class="over">Сцена 06 / 06</div><h2>Седьмое место</h2><div class="prose"><p>— Покажи, на чём мы в понедельник поедем, — попросил Юрий Павлович.</p>
+<div class="copy"><div class="over">Сцена 06 / 06</div><h2>Седьмое место</h2><button class="scene-listen" type="button" data-chapter="5" hidden><span aria-hidden="true">▷</span> Слушать эту сцену</button><div class="prose"><p>— Покажи, на чём мы в понедельник поедем, — попросил Юрий Павлович.</p>
 <p>Я показала.</p>
 <p>Он посмотрел. Пальцы на рукаве заработали так быстро, что помощник попросил повторить. Раз, другой. Юрий Павлович выключил голос и на запотевшем стекле написал две буквы.</p>
 <p>«МЫ».</p>
@@ -124,7 +126,66 @@
 
 </div></section>
 <footer><span class="star" aria-hidden="true">✦</span><p>Конец</p><div><a href="./index.html">← К архиву</a><a href="#top">В начало ↑</a></div></footer>
-</main><script src="./future.js"></script>
+</main>
+<dialog id="dialog" class="voyage" aria-labelledby="cinematic-title">
+<div class="v-shell">
+<div class="v-nav">
+  <button id="leaveFilm" class="v-back" title="Открыть текст на текущем абзаце (Esc)"><i data-r="book"></i><span>К тексту</span></button>
+  <div class="v-title" id="cinematic-title"><svg viewBox="0 0 54 36" aria-hidden="true"><path d="M1 22h52l-7 8H11ZM9 22V12h32v10M23 12V6h12v6M13 16h4m3 0h4m3 0h4m3 0h4M25 6V3h8v3M5 34c4 0 5-2 9-2s5 2 9 2 6-2 10-2 5 2 9 2 5-2 9-2"/></svg><span>Рейс без заявки</span><em>Иртыш · 2126</em></div>
+  <div class="v-actions">
+    <button id="rMotion" title="Движение в кадре (D)" aria-label="Движение в кадре" aria-pressed="false"><i data-r="layers"></i><span>Движение</span></button>
+    <button id="rSound" title="Звук (M)" aria-label="Звук" aria-pressed="true"><i data-r="sound"></i></button>
+    <button id="rExpand" title="Крупный план (F)" aria-label="Крупный план" aria-pressed="false"><i data-r="expand"></i></button>
+  </div>
+</div>
+<div class="v-page">
+ <div class="v-stage">
+  <canvas id="rCanvas" role="img"></canvas>
+  <div class="v-tick">
+    <div class="v-cuts">
+     <button id="rCutPrev" aria-label="Предыдущий кадр" title="Предыдущий кадр"><i data-r="left"></i></button>
+     <span id="rCount"></span>
+     <button id="rCutNext" aria-label="Следующий кадр" title="Следующий кадр"><i data-r="right"></i></button>
+    </div>
+    <button id="rMark" aria-label="Схемы в кадре" aria-pressed="true" title="Схемы и подписи в кадре"><i data-r="card"></i></button>
+  </div>
+  <div class="v-plate" id="rInk" hidden></div>
+  <div id="rCaption" aria-hidden="true"></div>
+  <button id="rQuestion" hidden>Три расписания <i data-r="right"></i></button>
+ </div>
+ <div class="v-rail">
+    <div class="v-scenes"><button id="rPrev" title="Предыдущая сцена" aria-label="Предыдущая сцена"><i data-r="left"></i></button>
+    <div><span id="rScene"></span><h2 id="rHeading"></h2></div>
+    <button id="rNext" title="Следующая сцена" aria-label="Следующая сцена"><i data-r="right"></i></button></div>
+    <div class="v-tabs" role="group" aria-label="Перейти к сцене"><button data-j="0" title="Ноль пассажиров" aria-label="Сцена 01: Ноль пассажиров">01</button><button data-j="1" title="Куда вам?" aria-label="Сцена 02: Куда вам?">02</button><button data-j="2" title="Обратный билет" aria-label="Сцена 03: Обратный билет">03</button><button data-j="3" title="Голос, который мы выбрали" aria-label="Сцена 04: Голос, который мы выбрали">04</button><button data-j="4" title="Двенадцать минут" aria-label="Сцена 05: Двенадцать минут">05</button><button data-j="5" title="Седьмое место" aria-label="Сцена 06: Седьмое место">06</button></div>
+    <div class="v-scroll"><div id="rReel" role="region" aria-label="Текст записи. Выберите строку для перехода" tabindex="0"></div>
+     <button id="rSync" hidden>К звучащей строке <i data-r="sync"></i></button></div>
+    <div class="v-origin"><span>Фантастика · Голос ИИ</span><button id="rAllText">Читать целиком <i data-r="right"></i></button></div>
+ </div>
+</div>
+<div class="v-console">
+  <div class="v-scrub"><span id="rNow">0:00</span><div class="v-bar"><input id="rSeek" type="range" min="0" max="1" step="0.05" value="0" aria-label="Позиция в сцене"><div id="rTicks" aria-hidden="true"></div></div><span id="rTime">0:00</span></div>
+  <div class="v-controls">
+   <div class="v-metadata"><i data-r="waves"></i><span>Голос рассказчика</span></div>
+   <div class="v-transport">
+    <button id="rBack" title="Назад на 10 секунд" aria-label="Назад на 10 секунд"><i data-r="rew"></i></button>
+    <button id="rPlay" title="Воспроизвести" aria-label="Воспроизвести"><i data-r="play"></i></button>
+    <button id="rFwd" title="Вперёд на 10 секунд" aria-label="Вперёд на 10 секунд"><i data-r="fwd"></i></button>
+   </div>
+   <button id="rSpeed" aria-label="Скорость воспроизведения" title="Скорость воспроизведения">1×</button>
+  </div>
+</div>
+<div id="rStatus" hidden role="status"></div>
+<div id="rGate" hidden role="region" aria-label="Пауза в рассказе" tabindex="-1">
+ <div class="v-interlude">
+  <div id="rVote"></div>
+  <div id="rFin" hidden><span class="over">Последний рейс · 06 / 06</span><h2>Седьмое место</h2><p>«На всякий случай я научилась говорить тише».</p></div>
+  <div class="v-final-actions"><button id="rProceed" class="listen">Слушать дальше</button><button id="rAgain">Вернуться к сцене</button><a id="rArchive" href="./index.html" hidden>К архиву ↗</a></div>
+ </div>
+</div>
+<audio id="rAudio" preload="metadata"></audio>
+</div></dialog>
+<script src="./future.js"></script>
 <script src="./planes.js"></script><script src="./director.js"></script>
-<script src="./montage-data.js"></script><script src="./montage-ink.js"></script><script src="./montage.js"></script>
+<script src="./montage-data.js"></script><script src="./reis-tracks.js"></script><script src="./reis-film.js"></script><script src="./reis.js"></script>
 </body></html>
