@@ -7,13 +7,16 @@
 <title>Подержите дверь · Архив 2126</title>
 <meta name="description" content="Пять голосов на пороге двух миров. Интерактивная космическая история с несколькими финалами.">
 <link rel="preload" href="assets/door.svg" as="image">
-<link rel="stylesheet" href="film.css">
+<link rel="stylesheet" href="film.css?v=2">
 <script defer src="story.js"></script>
 <script defer src="media.js"></script>
-<script defer src="film.js"></script>
+<script defer src="reel.js?v=2"></script>
+<script defer src="paper.js?v=2"></script>
+<script defer src="lens.js?v=2"></script>
+<script defer src="film.js?v=2"></script>
 </head>
 <body>
-<div id="set" aria-hidden="true"><div class="sky sky-a on"></div><div class="sky sky-b"></div><div class="sparks"></div><div class="shade"></div></div>
+<div id="set" aria-hidden="true"><div class="sky sky-a on"></div><div class="sky sky-b"></div><canvas id="projector"></canvas><img id="silentArt" alt="" hidden><div class="sparks"></div><div class="shade"></div></div>
 <header>
  <a href="../index.html" id="archive" aria-label="Вернуться в Архив 2126"><span data-i="left"></span><span>Архив 2126</span></a>
  <div id="kicker" class="micro"></div>
@@ -32,7 +35,7 @@
   <p id="release"></p>
  </section>
  <section id="play" hidden>
-  <div id="location"><div id="slug" class="micro"></div><h2 id="sceneTitle"></h2></div>
+  <span id="shotDesc" class="sr"></span><div id="location"><div id="slug" class="micro"></div><h2 id="sceneTitle"></h2></div>
   <div id="panel">
    <div id="lineUi">
     <div id="speaker"></div>

@@ -1,6 +1,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
+const lens=window.DoorLens,reel=window.DOOR_REEL;
 const story=window.DOOR_STORY, media=window.DOOR_MEDIA||{music:{},voice:{}};
 const roles={T:'Тамара',R:'Рун',A:'Ася',L:'Лев',Q:'Тише',N:'Рассказчик'};
 const colors={T:'#ffd49f',R:'#ffc491',A:'#a1ecdd',L:'#b5dbef',Q:'#bbede9',N:'#ebdcc5'};
@@ -26,7 +27,7 @@ function say(msg,delay=4000){clearTimeout(noticeTimer);$('live').textContent=msg
 function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function put(k,d){try{localStorage.setItem(k,JSON.stringify(d))}catch{if(storage)say('Браузер не разрешил сохранять путь. Не закрывайте эту вкладку.');storage=false}}
 const fresh=()=>({started:false,scene:'boarding',line:0,part:0,clock:0,phase:'line',mode:'read',allies:[],history:[],ending:null,selected:[],complete:false});
-let s=fresh(),pref={voice:.94,music:.38,captions:true,speed:1,size:1,...get(prefsKey,{})},saved=get(key,null),seen=get(stampKey,[]);
+let s=fresh(),pref={voice:.94,music:.38,captions:true,motion:true,speed:1,size:1,...get(prefsKey,{})},saved=get(key,null),seen=get(stampKey,[]);
 const validSave=x=>x&&x.started===true&&Object.hasOwn(story,x.scene)&&Number.isInteger(x.line)&&x.line>=0&&x.line<story[x.scene].lines.length&&Array.isArray(x.history)&&Array.isArray(x.allies)&&x.allies.every(k=>Object.hasOwn(teams,k))&&['line','act','end'].includes(x.phase);
 if(!validSave(saved))saved=null;
 if(!Array.isArray(seen))seen=[];
@@ -35,16 +36,26 @@ const sc=()=>story[s.scene], voice=()=>media.voice[s.scene], reading=()=>s.mode!
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const percent=(el,num)=>el.style.setProperty('--percent',Math.max(0,Math.min(1,num))*100+'%');
 const near=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+let readMotion=false,readFrame=0;
 let showing='door',surface='cover',pages=[],running=false,loading=false,tickId=0,scrubbing=false,lastSaved=0,selection=[];
 function art(name){
+ if(surface==='play'&&reel?.shots[s.scene])return;
  if(showing===name)return;
  showing=name;
  const current=document.querySelector('.sky.on'), other=document.querySelector('.sky:not(.on)');
  const src='assets/'+name+'.svg';const a=new Image();
  a.onload=()=>{if(showing!==name)return;other.style.backgroundImage='url("'+src+'")';other.classList.add('on');current.classList.remove('on')};a.src=src
 }
-function show(where){clearTimeout(noticeTimer);$('live').textContent='';surface=where;for(const id of ['cover','play','end'])$(id).hidden=where!==id;document.body.classList.toggle('in',where==='play');document.body.classList.toggle('choosing',where==='play'&&s.phase==='act');if(where!=='play')$('kicker').textContent='';window.scrollTo(0,0)}
-function splitText(text){
+function show(where){const cinema=where==='play'&&!!reel?.shots[s.scene];document.body.classList.toggle('cinematic',cinema);if(!cinema){lens?.hide();cancelAnimationFrame(readFrame)}clearTimeout(noticeTimer);$('live').textContent='';surface=where;for(const id of ['cover','play','end'])$(id).hidden=where!==id;document.body.classList.toggle('in',where==='play');document.body.classList.toggle('choosing',where==='play'&&s.phase==='act');if(where!=='play')$('kicker').textContent='';window.scrollTo(0,0)}
+function splitText(text,line=s.line){
+ const tracks=reel?.captions[s.scene]?.[line], cuts=reel?.shots[s.scene];
+ if(!reading()&&tracks?.length)return tracks.map(([start],i)=>text.slice(start,tracks[i+1]?.[0]).trim());
+ const marks=cuts?.filter(([i,a])=>i===line&&a>0).map(e=>e[1])||[];
+ if(!marks.length)return splitBlocks(text);
+ const list=[0,...marks,text.length];
+ return list.slice(0,-1).flatMap((a,i)=>splitBlocks(text.slice(a,list[i+1]).trim()))
+}
+function splitBlocks(text){
  const max=innerWidth<410?Math.floor(152/pref.size):innerWidth<750?Math.floor(180/pref.size):Math.floor(214/pref.size);
  if(text.length<=max)return [text];
  const parts=[];let z=text;
@@ -57,6 +68,22 @@ function splitText(text){
  }
  if(z)parts.push(z);
  return parts
+}
+function lensPosition(seek=null,force=false){
+ if(!lens||surface!=='play'||!reel?.shots[s.scene])return;
+ const time=seek??s.clock??0, timed=!reading();
+ let at=0;
+ if(!timed&&s.phase==='line'&&pages.length>1){
+  const text=sc().lines[s.line][1];let from=0;
+  for(let i=0;i<=s.part;i++){at=Math.max(0,text.indexOf(pages[i],from));from=at+pages[i].length}
+ }
+ lens.render({scene:s.scene,line:s.line,char:at,time,timed,phase:s.phase,motion:pref.motion!==false,playing:!document.hidden&&!$('sheet').open&&s.phase==='line'&&((running&&!loading)||(!timed&&readMotion))},force)
+}
+function silentCamera(){
+ cancelAnimationFrame(readFrame);
+ if(!running&&readMotion&&surface==='play'&&reel?.shots[s.scene]&&reading()&&s.phase==='line'&&!document.hidden&&!$('sheet').open&&pref.motion!==false&&!lens?.reduced.matches){
+  lensPosition();readFrame=requestAnimationFrame(silentCamera)
+ }
 }
 const audio=(()=>{
  let ac,voiceBus,musicBus,bg,keyPlaying='',currentVoice,ref=0,offset=0,request=0,channel=0;
@@ -121,10 +148,10 @@ const audio=(()=>{
  function start(){if(!running)return;try{init();levels();music();speech()}catch{running=false;loading=false;s.mode='read';paintLine();say('На этом устройстве звук недоступен. Можно пройти историю в тексте.')}}
  return{start,pause,hush,time,levels,music,stopVoice,speech,init}
 })();
-function stop(){running=false;audio.pause();cancelAnimationFrame(tickId);if(surface==='play')updateControls();save()}
+function stop(){running=false;readMotion=false;cancelAnimationFrame(readFrame);audio.pause();cancelAnimationFrame(tickId);if(surface==='play'){updateControls();lensPosition(null,true)}save()}
 function start(){
  if(surface!=='play')return;
- running=true;
+ running=true;readMotion=false;cancelAnimationFrame(readFrame);
  audio.start();updateControls();cancelAnimationFrame(tickId);tickId=requestAnimationFrame(tick)
 }
 function tick(){
@@ -134,14 +161,19 @@ function tick(){
   let i=0;while(i<v.start.length-1&&t>=v.start[i+1])i++;
   if(i!==s.line){s.line=i;pages=splitText(sc().lines[i][1]);s.part=0;paintLine(true)}
   if(pages.length>1){
-   const dur=v.stop[i]-v.start[i],rate=near((t-v.start[i])/dur,0,1),len=pages.join('').length;
-   let chars=0,j=0;
-   while(j<pages.length-1&&rate>=(chars+pages[j].length)/len){chars+=pages[j].length;j++}
+   const tracks=reel?.captions[s.scene]?.[i]||[], span=Math.max(.08,v.stop[i]-v.start[i]);
+   let j=0;
+   while(j<pages.length-1){
+    const next=tracks[j+1];
+    if(!next||t<(next[1]??(v.start[i]+span*next[0]/sc().lines[i][1].length)))break;
+    j++
+   }
    if(j!==s.part){s.part=j;paintLine(true)}
   }
   timeline();
   if(performance.now()-lastSaved>1600){save();lastSaved=performance.now()}
  }
+ if(!scrubbing)lensPosition();
  tickId=requestAnimationFrame(tick)
 }
 function timeline(){
@@ -169,7 +201,11 @@ function updateControls(){
 function paintLine(keep=false){
  const line=sc().lines[s.line];if(!line)return;
  const [r,t]=line;
- if(!keep)pages=splitText(t);
+ if(!keep){
+  pages=splitText(t);
+  const c=reel?.captions[s.scene]?.[s.line];
+  if(!reading()&&c){s.part=0;while(s.part+1<c.length&&c[s.part+1][1]!=null&&s.clock>=c[s.part+1][1])s.part++}
+ }
  s.part=near(s.part||0,0,pages.length-1);
  const subtitle=pref.captions||reading()||!running;
  $('speaker').style.color=colors[r];
@@ -177,7 +213,7 @@ function paintLine(keep=false){
  $('words').hidden=!subtitle;$('words').classList.toggle('long',pages[s.part].length>152);
  $('words').innerHTML=esc(pages[s.part])+(reading()&&s.part<pages.length-1?'<span class="nextpage">'+(s.part+1)+'/'+pages.length+'</span>':'');
  $('words').setAttribute('aria-label',roles[r]+': '+pages[s.part]);
- updateControls()
+ updateControls();lensPosition(null,true);if(!running)silentCamera()
 }
 function targetLine(i,part=0,time=null){
  const n=sc().lines.length;
@@ -193,7 +229,7 @@ function next(){
 function prev(){
  if(s.phase!=='line')return;
  if(reading()&&s.part>0){s.part--;paintLine(true);save();return}
- const i=Math.max(0,s.line-1);targetLine(i,reading()?splitText(sc().lines[i][1]).length-1:0)
+ const i=Math.max(0,s.line-1);targetLine(i,reading()?splitText(sc().lines[i][1],i).length-1:0)
 }
 function goScene(id,record=true){
  if(!Object.hasOwn(story,id))return;
@@ -207,10 +243,10 @@ function display(){
  $('slug').textContent=sc().where;$('sceneTitle').textContent=sc().title;
  $('kicker').textContent='Сцена '+String(s.history.length).padStart(2,'0')+'   /   '+sc().pov;
  if(s.mode==='listen'&&!voice()&&s.phase==='line'){
-  s.mode='read';say('Озвученные сцены закончились. Дальше можно читать с музыкой.',6500)
+  s.mode='read';say('Дальше можно читать с музыкой.',3700)
  }
  $('action').hidden=s.phase!=='act';$('lineUi').hidden=s.phase!=='line';
- if(s.phase==='act')quest();else paintLine();
+ if(s.phase==='act'){quest();lensPosition(null,true)}else paintLine();
  if(running)start();else updateControls();
  save()
 }
@@ -223,7 +259,7 @@ function finishScene(){
  s.phase='act';s.line=sc().lines.length-1;s.part=0;s.clock=0;selection=[];display()
 }
 function home(){
- running=false;audio.hush();cancelAnimationFrame(tickId);show('cover');art('door');document.body.classList.remove('frozen','sounding');
+ readMotion=false;running=false;audio.hush();cancelAnimationFrame(tickId);show('cover');art('door');document.body.classList.remove('frozen','sounding');
  let resume=saved&&!saved.complete,hasVoice=!!media.voice.boarding;
  $('begin').innerHTML=resume?button('resume','Продолжить','cta','play')+button('reset','Сначала','text-btn','turn'):
   button('first',hasVoice?'Слушать':'Читать с музыкой','cta',hasVoice?'play':'speaker')+button('read',hasVoice?'Читать':'Без звука','text-btn',hasVoice?'book':'mute');
@@ -231,11 +267,11 @@ function home(){
  if(!allVoiced){
   let n=0,id='boarding';while(id&&media.voice[id]){n++;id=story[id].next;if(id.startsWith('@'))break}
   $('release').textContent=n?'Предпросмотр. '+(n===1?'Озвучена первая сцена.':'Озвучены первые '+n+' '+(n<5?'сцены.':'сцен.'))+' Дальше можно читать с музыкой.':'Предпросмотр. Сюжет и музыка доступны полностью. Озвучка в работе.'
- }else $('release').textContent='';
+ }else $('release').textContent='';if(reel&&Object.keys(reel.shots).length===3&&!allVoiced)$('release').textContent='Предпросмотр. В первых трёх сценах есть озвучка и киномонтаж. Дальше можно читать с музыкой.';
  if(resume){$('resume').onclick=()=>{s=structuredClone(saved);running=true;display()};$('reset').onclick=resetDialog}
  else{$('first').onclick=()=>begin(hasVoice?'listen':'read',true);$('read').onclick=()=>begin('read',false)}
 }
-function begin(mode,sound){s=fresh();s.started=true;s.mode=mode;running=sound;goScene('boarding')}
+function begin(mode,sound){readMotion=mode==='read'&&!sound;s=fresh();s.started=true;s.mode=mode;running=sound;goScene('boarding')}
 function finishFilm(){
  stop();audio.hush();s.phase='end';s.complete=true;save();seen=Array.from(new Set([...seen,s.ending]));put(stampKey,seen);
  show('end');art('door');
@@ -334,7 +370,7 @@ function sheet(title,body,shouldPause=true){
  $('sheetTitle').textContent=title;$('sheetBody').innerHTML=body;
  if(!$('sheet').open)$('sheet').showModal();$('sheet').scrollTop=0
 }
-function close(){$('sheet').close()}
+function close(){$('sheet').close();if(surface==='play'){lensPosition(null,true);silentCamera()}}
 function resetDialog(){
  sheet('Начать сначала?','<p>Текущий путь будет заменён. Найденные финалы сохранятся.</p><div class="operate">'+button('new','Начать заново','cta','turn')+button('no','Отмена')+'</div>');
  $('new').onclick=()=>{close();begin(media.voice.boarding?'listen':'read',true)};$('no').onclick=close
@@ -377,6 +413,7 @@ function settings(){
  sheet('Звук и текст',(mode&&avail?'<div class="row">'+button('change',reading()?'Слушать с этой реплики':'Читать вручную','text-btn',reading()?'play':'book')+'</div>':'')+
  row('voice','Голоса')+row('music','Музыка')+
  '<div class="row"><label>Субтитры при озвучке<input type="checkbox" id="subs" '+(pref.captions?'checked':'')+'></label></div>'+
+ '<div class="row"><label>Движение планов<input type="checkbox" id="motion" '+(pref.motion!==false&&!lens?.reduced.matches?'checked':'')+' '+(lens?.reduced.matches?'disabled':'')+'></label>'+(lens?.reduced.matches?'<small>Анимацию отключили в настройках устройства. Смена кадров остаётся.</small>':'')+'</div>'+
  '<div class="row">Размер текста'+chips('size',[[.88,'Меньше'],[1,'Обычный'],[1.16,'Крупнее']])+'</div>'+
  '<div class="row">Темп озвучки'+chips('speed',[[.9,'0,9×'],[1,'1×'],[1.15,'1,15×'],[1.3,'1,3×']])+'</div>'+
  '<div class="row"><p class="muted">'+(surface==='play'&&media.music[sc().music]?'Играет «'+media.music[sc().music].title+'». ':'')+(allVoiced?'':avail?'Голоса доступны в этой сцене.':'Для части сцен озвучка в работе. ')+'Настройки остаются на этом устройстве.</p></div>'+
@@ -384,6 +421,7 @@ function settings(){
  for(const k of ['voice','music']){
   let r=$(k);percent(r,pref[k]);r.oninput=()=>{pref[k]=r.value/100;percent(r,pref[k]);$(k+'Val').textContent=r.value+'%';audio.levels();put(prefsKey,pref)}
  }
+ $('motion').onchange=()=>{pref.motion=$('motion').checked;put(prefsKey,pref);lensPosition(null,true)};
  $('subs').onchange=()=>{pref.captions=$('subs').checked;put(prefsKey,pref)};
  document.querySelectorAll('[data-pref]').forEach(x=>x.onclick=()=>{
   const k=x.dataset.pref;pref[k]=+x.dataset.v;document.documentElement.style.setProperty('--type',pref.size);
@@ -400,7 +438,7 @@ $('toggle').onclick=()=>{running?stop():start();if(s.phase==='line')paintLine()}
 $('words').onclick=()=>{if(reading())next();else $('toggle').click()};
 $('words').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('words').click()}};
 $('go').onclick=finishScene;$('page').onclick=textPage;
-$('scrub').oninput=e=>{scrubbing=true;const x=+e.target.value;percent(e.target,x/+e.target.max);$('elapsed').textContent=reading()?x+1:fmt(x)};
+$('scrub').oninput=e=>{scrubbing=true;const x=+e.target.value;if(!reading())lensPosition(x,true);percent(e.target,x/+e.target.max);$('elapsed').textContent=reading()?x+1:fmt(x)};
 $('scrub').onchange=e=>{scrubbing=false;const x=+e.target.value;if(reading())targetLine(Math.round(x));else{let t=voice().start,i=0;while(i<t.length-1&&t[i+1]<=x)i++;targetLine(i,0,x)}};
 $('scrub').onblur=()=>{scrubbing=false};
 window.addEventListener('keydown',e=>{
@@ -410,7 +448,7 @@ window.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'){e.preventDefault();prev()}
  if(e.key==='Escape'){e.preventDefault();if(running)stop();else chapters()}
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop();else if(!document.hidden&&readMotion)silentCamera()});
 window.addEventListener('pagehide',()=>{if(running)stop()});
 window.addEventListener('resize',()=>{if(surface==='play'&&s.phase==='line')paintLine()});
 document.documentElement.style.setProperty('--type',pref.size);
