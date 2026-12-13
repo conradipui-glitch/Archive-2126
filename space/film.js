@@ -264,10 +264,7 @@ function home(){
  $('begin').innerHTML=resume?button('resume','Продолжить','cta','play')+button('reset','Сначала','text-btn','turn'):
   button('first',hasVoice?'Слушать':'Читать с музыкой','cta',hasVoice?'play':'speaker')+button('read',hasVoice?'Читать':'Без звука','text-btn',hasVoice?'book':'mute');
  $('spec').textContent=resume?'Сохранено · '+story[saved.scene].title:'≈ 45 минут · 5 линий · 3 финала';
- if(!allVoiced){
-  let n=0,id='boarding';while(id&&media.voice[id]){n++;id=story[id].next;if(id.startsWith('@'))break}
-  $('release').textContent=n?'Предпросмотр. '+(n===1?'Озвучена первая сцена.':'Озвучены первые '+n+' '+(n<5?'сцены.':'сцен.'))+' Дальше можно читать с музыкой.':'Предпросмотр. Сюжет и музыка доступны полностью. Озвучка в работе.'
- }else $('release').textContent='';if(reel&&Object.keys(reel.shots).length===34&&Object.keys(media.voice).length===3)$('release').textContent='Вся история в иллюстрациях. Озвучены первые три сцены, дальше можно читать с музыкой.';
+ $('release').textContent="Озвучено сцен: 15 из 34. Остальные можно читать с музыкой.";
  if(resume){$('resume').onclick=()=>{s=structuredClone(saved);running=true;display()};$('reset').onclick=resetDialog}
  else{$('first').onclick=()=>begin(hasVoice?'listen':'read',true);$('read').onclick=()=>begin('read',false)}
 }
