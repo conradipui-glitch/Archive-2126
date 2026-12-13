@@ -43,7 +43,7 @@ function art(name){
  if(showing===name)return;
  showing=name;
  const current=document.querySelector('.sky.on'), other=document.querySelector('.sky:not(.on)');
- const src='assets/'+name+'.svg';const a=new Image();
+ const src='plates/cover.webp';const a=new Image();
  a.onload=()=>{if(showing!==name)return;other.style.backgroundImage='url("'+src+'")';other.classList.add('on');current.classList.remove('on')};a.src=src
 }
 function show(where){const cinema=where==='play'&&!!reel?.shots[s.scene];document.body.classList.toggle('cinematic',cinema);if(!cinema){lens?.hide();cancelAnimationFrame(readFrame)}clearTimeout(noticeTimer);$('live').textContent='';surface=where;for(const id of ['cover','play','end'])$(id).hidden=where!==id;document.body.classList.toggle('in',where==='play');document.body.classList.toggle('choosing',where==='play'&&s.phase==='act');if(where!=='play')$('kicker').textContent='';window.scrollTo(0,0)}
@@ -267,7 +267,7 @@ function home(){
  if(!allVoiced){
   let n=0,id='boarding';while(id&&media.voice[id]){n++;id=story[id].next;if(id.startsWith('@'))break}
   $('release').textContent=n?'Предпросмотр. '+(n===1?'Озвучена первая сцена.':'Озвучены первые '+n+' '+(n<5?'сцены.':'сцен.'))+' Дальше можно читать с музыкой.':'Предпросмотр. Сюжет и музыка доступны полностью. Озвучка в работе.'
- }else $('release').textContent='';if(reel&&Object.keys(reel.shots).length===3&&!allVoiced)$('release').textContent='Предпросмотр. В первых трёх сценах есть озвучка и киномонтаж. Дальше можно читать с музыкой.';
+ }else $('release').textContent='';if(reel&&Object.keys(reel.shots).length===34&&Object.keys(media.voice).length===3)$('release').textContent='Вся история в иллюстрациях. Озвучены первые три сцены, дальше можно читать с музыкой.';
  if(resume){$('resume').onclick=()=>{s=structuredClone(saved);running=true;display()};$('reset').onclick=resetDialog}
  else{$('first').onclick=()=>begin(hasVoice?'listen':'read',true);$('read').onclick=()=>begin('read',false)}
 }

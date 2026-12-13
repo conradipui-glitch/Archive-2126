@@ -16,7 +16,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 #set,.sky,.shade,.sparks{position:fixed;inset:0;pointer-events:none}
 #set{overflow:hidden;background:#07111d}
 .sky{opacity:0;background-size:cover;background-position:58% 47%;background-repeat:no-repeat;transform:scale(1.015);transition:opacity 1.18s ease,filter .75s;will-change:opacity}
-.sky-a{background-image:url(assets/door.svg)}
+.sky-a{background-image:url(plates/cover.webp)}
 .sky.on{opacity:1}
 body.in .sky.on{animation:drift 45s ease-in-out infinite alternate}
 body.frozen .sky.on,body.frozen .sparks{animation-play-state:paused}
@@ -342,3 +342,38 @@ body.in.cinematic #live:not(:empty){top:calc(var(--above) + 60px);bottom:auto;le
 
 body.in:not(.cinematic):not(.choosing) #live:not(:empty){top:calc(var(--above) + 60px);right:var(--pad);bottom:auto;left:auto}
 @media (max-width:680px) and (orientation:portrait){body.in:not(.cinematic):not(.choosing) #live:not(:empty){top:calc(var(--above) + 145px);right:auto;left:var(--pad);padding:10px 12px;font-size:13px}}
+
+/* Первый и последний планы объединяет та же щель у горизонта. */
+body:not(.in) .sky {background-position:68% 2%;background-size:cover;transform-origin:68.4% 29%}
+body:not(.in) .sky.on {animation:threshold 38s ease-in-out infinite alternate}
+@keyframes threshold {from{transform:scale(1.005)}to{transform:scale(1.046)}}
+body:not(.in) .shade{background:linear-gradient(90deg,rgba(4,11,20,.78) 0%,rgba(5,13,22,.55) 22%,rgba(4,12,22,.10) 51%,transparent 79%),linear-gradient(0deg,#07111d66,transparent 28%,transparent 78%,#030a1348)}
+body:not(.in) .sparks{opacity:.34}
+@media (orientation:portrait) and (min-width:681px) {
+ body:not(.in) .sky{background-position:84% 1%;background-size:auto 80svh}
+ body:not(.in) .shade{background:linear-gradient(0deg,#07111d 0%,#07111dba 35%,transparent 63%,#020b1699),linear-gradient(90deg,#06101bd4 0%,#06101b44 45%,transparent 70%)}
+ #cover,#end{justify-content:flex-end;padding-top:35svh}
+}
+@media (max-width:680px) and (orientation:portrait) {
+ body:not(.in) .sky{background-position:calc(50vw - max(59.4svh,77vw)) 4svh;background-size:auto max(58svh,75vw);mask-image:linear-gradient(180deg,transparent 2svh,#000 11svh,#000 44svh,transparent 61svh)}
+ body:not(.in) .shade{background:linear-gradient(0deg,#06101c 0%,#07111df2 31%,#07111d99 47%,transparent 65%,transparent 83%,#020a1499)}
+ body.in.cinematic #live:not(:empty){top:calc(var(--above) + 146px);bottom:auto;left:var(--pad);right:auto;padding:9px 14px;font-size:13px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+ body:not(.in) .sky{background-position:68% 0%;background-size:cover}
+ body:not(.in) .shade{background:linear-gradient(90deg,#07111df2,#07111dba 34%,transparent 61%)}
+ body.in.cinematic #live:not(:empty){top:calc(var(--above) + 50px);font-size:13px;padding:8px 11px}
+}
+
+@media(max-height:520px) and (orientation:landscape) {
+ #cover,#end{padding-top:56px;padding-bottom:6px}
+ #cover #begin{margin:8px 0 6px}
+ #cover .cta{min-height:44px;padding:8px 20px}
+ #cover #release{font-size:12px}
+}
+@media (orientation:portrait) and (max-width:680px) and (max-height:665px){
+ body:not(.in) .sky{background-position:82% 2svh;background-size:auto 54svh}
+ body:not(.in) .eyebrow{text-shadow:0 1px 5px #000}
+ body:not(.in) .shade{background:linear-gradient(0deg,#06101c 0%,#07111df2 31%,#07111daf 60%,#07111d24 70%,transparent 80%,#020a1499)}
+}
+
