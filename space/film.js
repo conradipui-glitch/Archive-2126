@@ -264,7 +264,7 @@ function home(){
  $('begin').innerHTML=resume?button('resume','Продолжить','cta','play')+button('reset','Сначала','text-btn','turn'):
   button('first',hasVoice?'Слушать':'Читать с музыкой','cta',hasVoice?'play':'speaker')+button('read',hasVoice?'Читать':'Без звука','text-btn',hasVoice?'book':'mute');
  $('spec').textContent=resume?'Сохранено · '+story[saved.scene].title:'≈ 45 минут · 5 линий · 3 финала';
- $('release').textContent="Озвучено сцен: 15 из 34. Остальные можно читать с музыкой.";
+ $('release').textContent="Озвучено сцен: 17 из 34. Остальные можно читать с музыкой.";
  if(resume){$('resume').onclick=()=>{s=structuredClone(saved);running=true;display()};$('reset').onclick=resetDialog}
  else{$('first').onclick=()=>begin(hasVoice?'listen':'read',true);$('read').onclick=()=>begin('read',false)}
 }
